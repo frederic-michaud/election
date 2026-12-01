@@ -8,7 +8,7 @@ import pytest
 from plotly.offline import get_plotlyjs_version
 
 from carte.API import figure_carte
-from scrutin.graphiques import barre, en_json, panneau, pourcentage
+from scrutin.graphiques import accueil, barre, en_json, panneau, pourcentage
 
 
 def test_pourcentage_a_la_francaise():
@@ -80,3 +80,10 @@ def test_la_page_d_accueil(base_demo, client):
         assert f'href="{lien}"' in html
     assert 'href="/cartes"' not in html
     assert "Déja dépouillés" not in html
+
+
+@pytest.mark.parametrize("avance, commence, termine", [(0.0, False, False), (0.4, True, False), (1.0, True, True)])
+def test_l_etat_du_depouillement(avance, commence, termine):
+    vue = {"date": "2026-11-29", "avance": avance, "mise_a_jour": None, "sujets": []}
+    contexte = accueil(vue)
+    assert (contexte["commence"], contexte["termine"]) == (commence, termine)

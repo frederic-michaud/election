@@ -73,6 +73,8 @@ def accueil(vue):
         "mise_a_jour": datetime.fromisoformat(mise_a_jour) if mise_a_jour else None,
         "avance": pourcentage(vue["avance"]),
         "commence": vue["avance"] > 0,
+        # Toutes les communes dépouillées : plus rien à attendre de la soirée.
+        "termine": vue["avance"] >= 1,
         "jauge": _css(100 * vue["avance"]),
         "panneaux": [panneau(sujet) for sujet in vue["sujets"]],
         "config_carte": charte.CONFIG_CARTE,

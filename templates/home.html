@@ -11,7 +11,7 @@
     <div class="v">{{ avance }}</div>
   </div>
   <div class="rail"><i style="width: {{ jauge }}%"></i></div>
-  <div class="note"><i class="point"></i><span>{% if commence %}Dépouillement en cours{% else %}Dépouillement pas commencé{% endif %}{% if mise_a_jour %} · {{ mise_a_jour|time:"H:i" }}{% endif %}</span></div>
+  <div class="note">{% if not termine %}<i class="point"></i>{% endif %}<span>{% if termine %}Dépouillement terminé{% elif commence %}Dépouillement en cours{% else %}Dépouillement pas commencé{% endif %}{% if mise_a_jour %} · {{ mise_a_jour|time:"H:i" }}{% endif %}</span></div>
 </section>
 
 <div class="mur">
