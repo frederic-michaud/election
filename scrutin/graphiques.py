@@ -3,7 +3,9 @@
 from datetime import date, datetime
 
 import plotly.io as pio
+from django.utils.translation import gettext as _
 
+from election.langues import pour_cent
 from scrutin import charte
 
 
@@ -14,8 +16,8 @@ def en_json(figure):
 
 
 def pourcentage(part):
-    """0.4689 → « 46,9 % »."""
-    return f"{100 * part:.1f}".replace(".", ",") + " %"
+    """0.4689 → « 46,9 % » (« 46.9% » en anglais)."""
+    return pour_cent(f"{100 * part:.1f}")
 
 
 def _css(valeur):
@@ -52,7 +54,7 @@ def panneau(sujet):
     # Sans calibration (calibrer_fourchette pas encore lancé), pas de fourchette.
     marge = 100 * (sujet["marge"] or 0)
     bas, haut = _intervalle(sujet["oui_extrapole"], marge)
-    bornes = (f"{bas:.1f} – {haut:.1f} %").replace(".", ",")
+    bornes = pour_cent(f"{bas:.1f}\u00a0–\u00a0{haut:.1f}")
     return {
         "nom": sujet["nom"],
         "verdict": "oui" if sujet["oui_extrapole"] >= 0.5 else "non",
@@ -60,8 +62,11 @@ def panneau(sujet):
         "connu": pourcentage(sujet["oui_connu"]),
         "bornes": bornes,
         "barre": barre(sujet["oui_connu"], sujet["oui_extrapole"], marge),
-        "description": (f"Extrapolé {pourcentage(sujet['oui_extrapole'])}, fourchette {bornes} ; "
-                        f"dépouillé {pourcentage(sujet['oui_connu'])}"),
+        "description": _("Extrapolé %(extrapole)s, fourchette %(bornes)s ; dépouillé %(connu)s") % {
+            "extrapole": pourcentage(sujet["oui_extrapole"]),
+            "bornes": bornes,
+            "connu": pourcentage(sujet["oui_connu"]),
+        },
     }
 
 
@@ -73,6 +78,8 @@ def accueil(vue):
         "mise_a_jour": datetime.fromisoformat(mise_a_jour) if mise_a_jour else None,
         "avance": pourcentage(vue["avance"]),
         "commence": vue["avance"] > 0,
+        # Toutes les communes dépouillées : plus rien à attendre de la soirée.
+        "termine": vue["avance"] >= 1,
         "jauge": _css(100 * vue["avance"]),
         "panneaux": [panneau(sujet) for sujet in vue["sujets"]],
         "config_carte": charte.CONFIG_CARTE,

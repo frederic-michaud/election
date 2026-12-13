@@ -1,6 +1,9 @@
 from django.shortcuts import render
+from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 
 from carte.API import figure_carte_acp
+from election.langues import pour_cent
 from pca.donnees import nuage_communes, nuage_objets, profils_par_commune
 from pca.figures import figure_nuage
 from scrutin import charte
@@ -8,18 +11,19 @@ from scrutin.graphiques import en_json
 
 
 def _pourcent(part):
-    return f"{part:.1%}".replace(".", ",").replace("%", " %")
+    return pour_cent(f"{100 * part:.1f}")
 
 
 def _contexte(donnees, objets):
     """Le nuage et, à côté, les deux cartes qui suivent ses menus d'axes."""
     return {
         "nuage": en_json(figure_nuage(donnees, objets)),
-        "axes": [{"nom": f"Axe {numero}", "variance": _pourcent(part)}
+        "axes": [{"nom": _("Axe %(numero)d") % {"numero": numero}, "variance": _pourcent(part)}
                  for numero, part in enumerate(donnees["variance"], start=1)],
         "periode": donnees["periode"],
         "unite": "objets" if objets else "communes",
-        "exemple": "AVS" if objets else "Lau",
+        # Translators: exemple de recherche dans les intitulés, qui doit en trouver plusieurs.
+        "exemple": pgettext("exemple de recherche", "AVS") if objets else "Lau",
         "forme": "carre" if objets else "",
         "config": charte.CONFIG_NUAGE,
         "carte": en_json(figure_carte_acp(profils_par_commune())),

@@ -2,6 +2,8 @@
 
 from django.templatetags.static import static
 
+from election.langues import separateurs
+
 ENCRE = "#1f1f1c"
 SURFACE = "#ffffff"
 BLEU = "#2a78d6"     # oui
@@ -48,6 +50,7 @@ def habiller_carte(figure, emprise, echelle=None):
     largeur, hauteur = x1 - x0, y1 - y0
     figure.update_layout(
         font={"family": FONTE, "color": ENCRE},
+        separators=separateurs(),
         paper_bgcolor=SURFACE,
         margin={"l": 0, "r": 0, "t": 0, "b": 0},
         modebar={"color": GRIS, "activecolor": ENCRE, "bgcolor": "rgba(255, 255, 255, 0.85)"},
@@ -87,6 +90,7 @@ def habiller_nuage(figure, titre_x, titre_y):
     }
     figure.update_layout(
         font={"family": FONTE, "color": ENCRE, "size": 12},
+        separators=separateurs(),
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
         margin={"l": 52, "r": 16, "t": 10, "b": 44},

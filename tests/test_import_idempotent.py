@@ -40,7 +40,8 @@ def ecrire_scrutin(chemin, depouillees=(), oui=600):
         "abstimmtag": "20260927",
         "schweiz": {"vorlagen": [{
             "vorlagenId": 1,
-            "vorlagenTitel": [{"text": "Vorlage"}, {"text": "Objet de test"}],
+            "vorlagenTitel": [{"langKey": "de", "text": "Vorlage"},
+                              {"langKey": "fr", "text": "Objet de test"}],
             "kantone": [{"gemeinden": [
                 {
                     "geoLevelnummer": ofs,

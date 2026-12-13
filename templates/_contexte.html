@@ -1,0 +1,1 @@
+{% load i18n %}{% with jour=date|date:"DATE_FORMAT" %}<h1 class="contexte">{% blocktranslate trimmed %}Votations fédérales <span class="quand">du {{ jour }}</span>{% endblocktranslate %}</h1>{% endwith %}

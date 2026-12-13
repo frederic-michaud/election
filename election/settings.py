@@ -60,6 +60,8 @@ MIDDLEWARE = [
     # Sans lui, le site tourne sous gunicorn mais sans CSS ni logo.
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # La langue vient de l'adresse et de rien d'autre (election/langues.py).
+    'election.langues.LangueParAdresse',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -81,6 +83,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'page_statique.context_processors.menu',
+                'election.langues.contexte',
             ],
         },
     },
@@ -126,7 +129,20 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 
-LANGUAGE_CODE = 'fr-ch'
+# Le français est à la racine du site, les autres langues sous leur préfixe
+# (/de/, /it/, /en/) : voir election/langues.py.
+LANGUAGE_CODE = 'fr'
+LANGUAGES = [
+    ('fr', 'Français'),
+    ('de', 'Deutsch'),
+    ('it', 'Italiano'),
+    ('en', 'English'),
+]
+# Les traductions : locale/<langue>/LC_MESSAGES/django.po, tenues à jour par
+# `manage.py traduire`.
+LOCALE_PATHS = [BASE_DIR / 'locale']
+# Formats de date à la suisse, une langue après l'autre.
+FORMAT_MODULE_PATH = ['election.formats']
 
 TIME_ZONE = 'Europe/Zurich'
 

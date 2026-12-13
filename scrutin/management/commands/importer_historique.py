@@ -7,6 +7,12 @@ L'appariement se fait donc par numéro OFS, exactement comme le jour J.
 
     python manage.py importer_historique --depuis 2014-11-30
 
+Les intitulés sont lus en français (`SujetVote.nom`) et en allemand
+(`SujetVote.noms`) : le cube n'existe pas en italien ni en anglais. Sur une
+base déjà chargée, `--titres` ne fait que compléter les intitulés allemands.
+
+    python manage.py importer_historique --titres
+
 Seuls les objets votés depuis `--depuis` sont gardés : les profils de commune
 doivent refléter le vote d'aujourd'hui, pas celui d'il y a vingt ans. Depuis le
 30 novembre 2014, les douze pseudo-communes « étranger » sont toutes publiées.
@@ -35,7 +41,7 @@ from scrutin.models import Canton, Commune, District, ResultatCommunalHistorique
 
 logger = logging.getLogger(__name__)
 
-URL = "https://www.pxweb.bfs.admin.ch/api/v1/fr/px-x-1703030000_101/px-x-1703030000_101.px"
+URL = "https://www.pxweb.bfs.admin.ch/api/v1/{langue}/px-x-1703030000_101/px-x-1703030000_101.px"
 DIM_GEO = "Kanton (-) / Bezirk (>>) / Gemeinde (......)"
 DIM_OBJET = "Datum und Vorlage"
 DIM_RESULTAT = "Ergebnis"
@@ -45,7 +51,7 @@ CHAMPS = {"1": "electeurs_inscrits", "2": "bulletins_rentres",
 MANQUANT = "..."
 
 
-def requete(corps=None):
+def requete(corps=None, langue="fr"):
     """L'API PX-Web a deux modes sur la même URL, selon qu'on envoie un corps.
 
     Sans corps, c'est un GET : le cube décrit son contenu, la liste des objets
@@ -55,19 +61,20 @@ def requete(corps=None):
     que `data` vaut None ou non.
     """
     donnees = None if corps is None else json.dumps(corps).encode()
-    req = urllib.request.Request(URL, data=donnees,
+    req = urllib.request.Request(URL.format(langue=langue), data=donnees,
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as reponse:
         return json.load(reponse)
 
 
-def lire_metadonnees():
-    """Renvoie ({code_objet: (date, nom)}, {numero_ofs: nom_commune}).
+def lire_metadonnees(langue="fr"):
+    """Renvoie ({code_objet: (date, nom)}, {numero_ofs: nom_commune}), les
+    noms dans ``langue`` (``fr`` ou ``de``).
 
     Dans la dimension géographique, seules les valeurs à 4 caractères sont des
     communes (2 : Suisse et cantons, 6 : districts).
     """
-    variables = {v["code"]: v for v in requete()["variables"]}
+    variables = {v["code"]: v for v in requete(langue=langue)["variables"]}
     objets = {}
     for code, texte in zip(variables[DIM_OBJET]["values"], variables[DIM_OBJET]["valueTexts"]):
         objets[code] = (datetime.date.fromisoformat(texte[:10]), texte[11:])
@@ -100,14 +107,37 @@ def creer_pseudo_commune(numero_ofs, nom):
                                   district=district)
 
 
+def completer_titres(sujet, titres_de):
+    """Ajoute l'intitulé allemand, sans toucher à ceux venus du jour J."""
+    titre = titres_de.get(str(sujet.sujet_id))
+    if titre and sujet.noms.get("de") != titre:
+        sujet.noms = {**sujet.noms, "de": titre}
+        sujet.save(update_fields=["noms"])
+
+
+def titres_allemands():
+    """{code_objet: intitulé allemand}."""
+    return {code: nom for code, (_, nom) in lire_metadonnees("de")[0].items()}
+
+
+def traduire_titres():
+    """Complète les intitulés allemands des objets déjà en base ; renvoie leur nombre."""
+    titres_de = titres_allemands()
+    sujets = SujetVote.objects.filter(sujet_id__in=[int(code) for code in titres_de])
+    for sujet in sujets:
+        completer_titres(sujet, titres_de)
+    return len(sujets)
+
+
 @transaction.atomic
-def enregistrer(codes, objets, noms_communes, lignes, communes):
+def enregistrer(codes, objets, noms_communes, lignes, communes, titres_de=None):
     """Écrit un lot d'objets. Renvoie (nb résultats, numéros OFS inconnus)."""
     sujets = {}
     for code in codes:
         date, nom = objets[code]
         sujets[code], _ = SujetVote.objects.update_or_create(
             sujet_id=int(code), defaults={"nom": nom, "date": date})
+        completer_titres(sujets[code], titres_de or {})
     ResultatCommunalHistorique.objects.filter(sujet_vote__in=sujets.values()).delete()
 
     cellules = {}
@@ -134,6 +164,7 @@ def enregistrer(codes, objets, noms_communes, lignes, communes):
 def importer(depuis, lot=10, rapport=print):
     """Charge tous les objets votés à partir de `depuis`, par lots."""
     objets, noms_communes = lire_metadonnees()
+    titres_de = titres_allemands()
     codes = sorted((code for code, (date, _) in objets.items() if date >= depuis),
                    key=lambda code: objets[code][0])
     communes = {c.numero_ofs: c for c in Commune.objects.all()}
@@ -141,7 +172,8 @@ def importer(depuis, lot=10, rapport=print):
     for debut in range(0, len(codes), lot):
         codes_lot = codes[debut:debut + lot]
         lignes = lire_resultats(codes_lot)
-        nb, inconnus_lot = enregistrer(codes_lot, objets, noms_communes, lignes, communes)
+        nb, inconnus_lot = enregistrer(codes_lot, objets, noms_communes, lignes, communes,
+                                       titres_de)
         total += nb
         inconnus |= inconnus_lot
         rapport(f"{objets[codes_lot[0]][0]} → {objets[codes_lot[-1]][0]} : "
@@ -162,8 +194,14 @@ class Command(BaseCommand):
                             help="premier scrutin gardé, AAAA-MM-JJ (défaut : 2014-11-30)")
         parser.add_argument("--lot", type=int, default=10,
                             help="objets par appel à l'API (défaut : 10, 403 au-delà)")
+        parser.add_argument("--titres", action="store_true",
+                            help="seulement compléter les intitulés allemands des objets en base")
 
     def handle(self, *args, **options):
+        if options["titres"]:
+            nb = traduire_titres()
+            self.stdout.write(self.style.SUCCESS(f"intitulés allemands : {nb} objets"))
+            return
         nb_objets, nb_resultats = importer(options["depuis"], options["lot"],
                                            rapport=self.stdout.write)
         self.stdout.write(self.style.SUCCESS(

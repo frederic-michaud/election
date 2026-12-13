@@ -11,6 +11,8 @@
 (function () {
   "use strict";
 
+  // Les textes dans la langue de la page : `#textes`, posé par base.html.
+  var T = JSON.parse(document.getElementById("textes").textContent);
   var RAYON = 14;          // px autour du clic
   var MAX_PROPOSES = 8;
   var ANNEAU = 3;
@@ -115,8 +117,8 @@
       var cherches = points(marques, x, y, avecNoms, bornesX);
 
       compte.textContent = !champ.value.trim() ? "" :
-        marques.length + " " + (marques.length > 1 ? unite : unite.replace(/s$/, "")) +
-        (avecNoms ? " — Entrée pour les nommer" : marques.length ? " — trop pour les nommer" : "");
+        marques.length + " " + T[marques.length > 1 ? unite : unite.replace(/s$/, "")] +
+        (avecNoms ? " — " + T.entree_pour_nommer : marques.length ? " — " + T.trop_pour_nommer : "");
 
       var mise = { "xaxis.title.text": titre(choixX), "yaxis.title.text": titre(choixY) };
       if (recadrer) {
@@ -136,16 +138,16 @@
       pastilles.textContent = "";
       nommes.forEach(function (i) {
         var puce = bouton("puce", nuage.etiquettes[i], function () { basculer(i); });
-        puce.setAttribute("aria-label", "Retirer " + nuage.noms[i]);
+        puce.setAttribute("aria-label", T.retirer_nom.replace("%(nom)s", nuage.noms[i]));
         puce.addEventListener("mouseenter", function () { survoler(i, "liste"); });
         puce.addEventListener("mouseleave", function () { survoler(null, "liste"); });
         pastilles.appendChild(puce);
       });
       if (nommes.join() !== parDefaut.join()) {
-        pastilles.appendChild(bouton("action", "Choix par défaut", function () { nommes = parDefaut.slice(); changer(); }));
+        pastilles.appendChild(bouton("action", T.choix_par_defaut, function () { nommes = parDefaut.slice(); changer(); }));
       }
       if (nommes.length) {
-        pastilles.appendChild(bouton("action", "Tout retirer", function () { nommes = []; changer(); }));
+        pastilles.appendChild(bouton("action", T.tout_retirer, function () { nommes = []; changer(); }));
       }
     }
 
@@ -183,7 +185,7 @@
     var bulle = element("div", "bulle");
     bulle.hidden = true;
     bulle.setAttribute("role", "dialog");
-    bulle.setAttribute("aria-label", "Nommer ou retirer");
+    bulle.setAttribute("aria-label", T.nommer_ou_retirer);
     zone.appendChild(bulle);
 
     function fermer() {
@@ -199,7 +201,7 @@
       choix.append(
         element("span", "nom", nuage.etiquettes[i]),
         element("span", "detail", nuage.survol[i].split(" · ").slice(1).join(" · ")),
-        element("span", nomme ? "geste retirer" : "geste", nomme ? "Retirer" : "Nommer"));
+        element("span", nomme ? "geste retirer" : "geste", nomme ? T.retirer : T.nommer));
       choix.addEventListener("mouseenter", function () { survoler(i, "bulle"); });
       choix.addEventListener("focus", function () { survoler(i, "bulle"); });
       var li = element("li");
@@ -214,7 +216,7 @@
       var liste = element("ul");
       indices.forEach(function (i) { liste.appendChild(ligne(i)); });
       bulle.appendChild(liste);
-      if (point) bulle.appendChild(bouton("action", "Zoomer ici", function () { fermer(); zoomer(point); }));
+      if (point) bulle.appendChild(bouton("action", T.zoomer_ici, function () { fermer(); zoomer(point); }));
 
       // Sous le clic, ou au-dessus faute de place ; toujours dans la fenêtre.
       bulle.hidden = false;
@@ -244,7 +246,7 @@
 
     // --- Zoom ---
 
-    var vueEnsemble = bouton("vue-ensemble", "Vue d'ensemble", function () { plan = null; redessiner(); });
+    var vueEnsemble = bouton("vue-ensemble", T.vue_ensemble, function () { plan = null; redessiner(); });
     vueEnsemble.hidden = true;
     cadre.appendChild(vueEnsemble);
 

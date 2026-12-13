@@ -1,0 +1,544 @@
+# Politiques.ch, traductions : en.
+# Les msgid sont le français du code ; tenu à jour par `manage.py traduire`.
+msgid ""
+msgstr ""
+"Project-Id-Version: Politiques.ch VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language: en\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/_contexte.html
+#, python-format
+msgid "Votations fédérales <span class=\"quand\">du %(jour)s</span>"
+msgstr "Federal votes <span class=\"quand\">of %(jour)s</span>"
+
+#: templates/_lien_axes.html
+msgid "Que mesurent les axes de l'ACP ?"
+msgstr "What do the PCA axes measure?"
+
+#: templates/_lien_axes.html
+msgid "(PDF, 31 pages, en français)."
+msgstr "(PDF, 31 pages, in French)."
+
+#: templates/_nuage.html
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: templates/_nuage.html
+msgid "Vertical"
+msgstr "Vertical"
+
+#: templates/_nuage.html
+msgid "Chercher"
+msgstr "Search"
+
+#: templates/_nuage.html
+msgid "Communes nommées"
+msgstr "Labelled municipalities"
+
+#: templates/_nuage.html
+msgid "Objets nommés"
+msgstr "Labelled proposals"
+
+#: templates/_nuage.html
+#, python-format
+msgid "<span data-variance=\"x\">%(variance)s</span> de la variance"
+msgstr "<span data-variance=\"x\">%(variance)s</span> of the variance"
+
+#: templates/_nuage.html
+#, python-format
+msgid "<span data-variance=\"y\">%(variance)s</span> de la variance"
+msgstr "<span data-variance=\"y\">%(variance)s</span> of the variance"
+
+#: templates/anomalies.html templates/base.html
+msgid "Résultats atypiques"
+msgstr "Unusual results"
+
+#: templates/anomalies.html
+#, python-format
+msgid "%(n)s commune analysée"
+msgid_plural "%(n)s communes analysées"
+msgstr[0] "%(n)s municipality analysed"
+msgstr[1] "%(n)s municipalities analysed"
+
+#: templates/anomalies.html
+msgid "Les communes dont le résultat présente une <abbr title=\"Un résultat que le hasard seul explique mal, au vu des votes passés de la commune.\">anomalie statistique</abbr>"
+msgstr "Municipalities whose result shows a <abbr title=\"A result that chance alone hardly explains, given the municipality's past votes.\">statistical anomaly</abbr>"
+
+#: templates/anomalies.html
+msgid "<b>Rouge</b> : erreur de saisie probable."
+msgstr "<b>Red</b>: likely data-entry error."
+
+#: templates/anomalies.html
+msgid "<b>Orange</b> : résultat inhabituel, erreur possible."
+msgstr "<b>Orange</b>: unusual result, possible error."
+
+#: templates/anomalies.html
+msgid "Deux indices sont examinés :"
+msgstr "Two clues are examined:"
+
+#: templates/anomalies.html
+msgid "<b>Le vote</b> : chaque commune a un <abbr title=\"Le résumé de ses votes aux votations passées, en quelques axes (analyse en composantes principales).\">profil de vote</abbr> stable, qui permet de prédire son résultat à quelques points près."
+msgstr "<b>The vote</b>: each municipality has a stable <abbr title=\"A summary of its votes in past ballots, along a few axes (principal component analysis).\">voting profile</abbr>, which predicts its result to within a few points."
+
+#: templates/anomalies.html
+msgid "<b>Les bulletins</b> : on ne vote qu'une fois, leur nombre doit donc être presque le même pour tous les objets."
+msgstr "<b>The ballots</b>: people vote only once, so their number must be almost the same for every proposal."
+
+#: templates/anomalies.html
+msgid "Une commune passe au rouge quand l'écart est énorme, quand les deux indices concordent, ou quand une faute simple — oui et non inversés, objets intervertis, un chiffre mal tapé — suffit à expliquer l'écart."
+msgstr "A municipality turns red when the gap is huge, when both clues agree, or when a simple slip — yes and no swapped, proposals mixed up, a mistyped digit — is enough to explain the gap."
+
+#: templates/anomalies.html
+msgid "<b>Ce sont des anomalies statistiques, pas des erreurs avérées</b> : une commune peut avoir réellement voté de façon inattendue."
+msgstr "<b>These are statistical anomalies, not proven errors</b>: a municipality may really have voted unexpectedly."
+
+#: templates/anomalies.html
+#, python-format
+msgid "L'analyse commence à %(seuil)s communes dépouillées ; %(depouillees)s pour l'instant."
+msgstr "The analysis starts once %(seuil)s municipalities are counted; %(depouillees)s so far."
+
+#: templates/anomalies.html
+msgid "Mesure de l'écart de vote, tous objets confondus : plus elle est grande, moins le résultat s'explique par le hasard. Après la flèche, sa valeur une fois la faute corrigée."
+msgstr "Measure of the voting gap across all proposals: the larger it is, the less chance explains the result. After the arrow, its value once the mistake is corrected."
+
+#: templates/anomalies.html
+#, python-format
+msgid "depuis %(heure)s"
+msgstr "since %(heure)s"
+
+#: templates/anomalies.html
+msgid "Observé contre prédit, toutes les communes"
+msgstr "Observed against predicted, all municipalities"
+
+#: templates/anomalies.html
+msgid " ; le cercle : la commune corrigée"
+msgstr "; the circle: the corrected municipality"
+
+#: templates/anomalies.html
+msgid "Bulletins par objet : oui, non, blancs ; en pointillé, le total de chaque objet"
+msgstr "Ballots per proposal: yes, no, blank; dotted, the total for each proposal"
+
+#: templates/anomalies.html
+msgid "Le vote des communes semblables : proches sur la carte et par leur profil"
+msgstr "How similar municipalities voted: close on the map and in profile"
+
+#: templates/anomalies.html
+msgid "Ses écarts aux votations passées ; en rouge, aujourd'hui"
+msgstr "Its gaps in past votes; in red, today"
+
+#: templates/anomalies.html
+msgid "Aucune commune signalée."
+msgstr "No municipality flagged."
+
+#: templates/base.html
+msgid "Politiques.ch — Projections de votations"
+msgstr "Politiques.ch — Vote projections"
+
+#: templates/base.html
+msgid "Projections de votations & autres analyses de politique helvétique"
+msgstr "Vote projections & other analyses of Swiss politics"
+
+#: templates/base.html
+msgid "Politiques.ch, accueil"
+msgstr "Politiques.ch, home"
+
+#: templates/base.html
+msgid "Langue"
+msgstr "Language"
+
+#: templates/base.html
+msgid "Pages du site"
+msgstr "Site pages"
+
+#: templates/base.html
+msgid "Accueil"
+msgstr "Home"
+
+#: templates/base.html
+msgid "Communes"
+msgstr "Municipalities"
+
+#: templates/base.html
+msgid "Objets de votation"
+msgstr "Ballot proposals"
+
+#: templates/contact_reponse.html
+msgid "Message non envoyé"
+msgstr "Message not sent"
+
+#: templates/contact_reponse.html
+#, python-format
+msgid "<a href=\"%(formulaire)s\" onclick=\"history.back(); return false;\">Revenir au formulaire</a> — votre message y est encore."
+msgstr "<a href=\"%(formulaire)s\" onclick=\"history.back(); return false;\">Back to the form</a> — your message is still there."
+
+#: templates/contact_reponse.html
+msgid "Merci !"
+msgstr "Thank you!"
+
+#: templates/contact_reponse.html
+msgid "Votre message est bien parti. Nous vous répondrons à l'adresse indiquée, dès que possible."
+msgstr "Your message is on its way. We will reply to the address you gave as soon as we can."
+
+#: templates/contact_reponse.html
+msgid "Retour à l'accueil"
+msgstr "Back to the home page"
+
+#: templates/home.html
+msgid "Avancement du dépouillement"
+msgstr "Progress of the count"
+
+#: templates/home.html
+msgid "Avance du dépouillement"
+msgstr "Votes counted"
+
+#: templates/home.html
+msgid "Dépouillement terminé"
+msgstr "Count complete"
+
+#: templates/home.html
+msgid "Dépouillement en cours"
+msgstr "Count under way"
+
+#: templates/home.html
+msgid "Dépouillement pas commencé"
+msgstr "Count not started"
+
+#: templates/home.html
+msgid "Projection dès les premiers résultats"
+msgstr "Projection as soon as the first results arrive"
+
+#: templates/home.html
+msgid "extrapolé"
+msgstr "projected"
+
+#: templates/home.html
+msgid "fourchette"
+msgstr "range"
+
+#: templates/home.html
+msgid "dépouillé"
+msgstr "counted"
+
+#: templates/nuage_communes.html
+msgid "Les communes dans le plan des axes"
+msgstr "Municipalities on the plane of the axes"
+
+#: templates/nuage_communes.html
+#, python-format
+msgid "Axes tirés de %(n)s objets fédéraux, votés du %(debut)s au %(fin)s"
+msgstr "Axes drawn from %(n)s federal proposals, voted from %(debut)s to %(fin)s"
+
+#: templates/nuage_communes.html
+msgid "Chaque point est une commune, placée selon deux des six axes qui résument l'historique de ses votations (analyse en composantes principales) : deux communes proches votent de la même façon. Les cartes montrent ces deux axes sur le terrain, du rouge (côté négatif) au bleu (côté positif) ; le pourcentage est la part des différences entre communes que l'axe résume à lui seul."
+msgstr "Each point is a municipality, placed along two of the six axes that summarise its voting history (principal component analysis): two nearby municipalities vote alike. The maps show these two axes on the ground, from red (negative side) to blue (positive side); the percentage is the share of the differences between municipalities that the axis sums up on its own."
+
+#: templates/nuage_communes.html
+msgid "Survolez un point ou une commune pour la retrouver de l'autre côté ; cliquez pour en nommer ou en retirer. Ce que mesure chaque axe :"
+msgstr "Hover over a point or a municipality to find it on the other side; click to label or remove it. What each axis measures:"
+
+#: templates/nuage_objets.html
+msgid "Les objets de votation sur les axes"
+msgstr "Ballot proposals on the axes"
+
+#: templates/nuage_objets.html
+#, python-format
+msgid "%(n)s objets fédéraux, votés du %(debut)s au %(fin)s"
+msgstr "%(n)s federal proposals, voted from %(debut)s to %(fin)s"
+
+#: templates/nuage_objets.html
+msgid "Chaque point est un objet déjà voté, placé selon sa corrélation avec deux des six axes : près du bord du cercle, il est bien résumé par ces deux axes ; près du centre, il n'a rien à voir avec eux. Un objet à droite a fait ses meilleurs scores dans les communes en bleu de la carte du haut : lisez ensemble les objets d'un même bord pour comprendre ce que l'axe sépare."
+msgstr "Each point is a proposal already voted on, placed by its correlation with two of the six axes: near the edge of the circle, these two axes summarise it well; near the centre, it has nothing to do with them. A proposal on the right scored best in the municipalities shown in blue on the upper map: read the proposals on the same side together to understand what the axis separates."
+
+#: templates/nuage_objets.html
+msgid "Cliquez près d'un point pour nommer ou retirer un objet. Ce que mesure chaque axe :"
+msgstr "Click near a point to label or remove a proposal. What each axis measures:"
+
+#: election/langues.py
+msgid "Ctrl + molette pour zoomer sur la carte"
+msgstr "Ctrl + scroll to zoom the map"
+
+#: election/langues.py
+msgid "⌘ + molette pour zoomer sur la carte"
+msgstr "⌘ + scroll to zoom the map"
+
+#: election/langues.py
+msgid "Deux doigts pour déplacer la carte"
+msgstr "Use two fingers to move the map"
+
+#: election/langues.py
+msgid "commune"
+msgstr "municipality"
+
+#: election/langues.py
+msgid "communes"
+msgstr "municipalities"
+
+#: election/langues.py
+msgid "objet"
+msgstr "proposal"
+
+#: election/langues.py
+msgid "objets"
+msgstr "proposals"
+
+#: election/langues.py
+msgid "Entrée pour les nommer"
+msgstr "Enter to label them"
+
+#: election/langues.py
+msgid "trop pour les nommer"
+msgstr "too many to label"
+
+#: election/langues.py
+msgid "Retirer"
+msgstr "Remove"
+
+#: election/langues.py
+#, python-format
+msgid "Retirer %(nom)s"
+msgstr "Remove %(nom)s"
+
+#: election/langues.py
+msgid "Nommer"
+msgstr "Label"
+
+#: election/langues.py
+msgid "Nommer ou retirer"
+msgstr "Label or remove"
+
+#: election/langues.py
+msgid "Choix par défaut"
+msgstr "Default selection"
+
+#: election/langues.py
+msgid "Tout retirer"
+msgstr "Remove all"
+
+#: election/langues.py
+msgid "Zoomer ici"
+msgstr "Zoom here"
+
+#: election/langues.py
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+#: scrutin/graphiques.py
+#, python-format
+msgid "Extrapolé %(extrapole)s, fourchette %(bornes)s ; dépouillé %(connu)s"
+msgstr "Projected %(extrapole)s, range %(bornes)s; counted %(connu)s"
+
+#: scrutin/graphiques_anomalies.py
+msgid "Écart-type : l'écart ordinaire entre le résultat d'une commune et sa prédiction. Au-delà de 3 σ, le hasard n'explique presque plus l'écart."
+msgstr "Standard deviation: the usual gap between a municipality's result and its prediction. Beyond 3 σ, chance hardly explains the gap any more."
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "rouge"
+msgstr "red"
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "orange"
+msgstr "orange"
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "vert"
+msgstr "green"
+
+#: scrutin/graphiques_anomalies.py
+msgid "oui"
+msgstr "yes"
+
+#: scrutin/graphiques_anomalies.py
+msgid "non"
+msgstr "no"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "« %(nom)s »"
+msgstr "“%(nom)s”"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "oui et non inversés sur %(objet)s"
+msgstr "yes and no swapped on %(objet)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "résultats de %(objet1)s et %(objet2)s intervertis"
+msgstr "results of %(objet1)s and %(objet2)s swapped"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(objet)s : %(saisi)s %(champ)s saisis pour %(corrige)s"
+msgstr "%(objet)s: %(saisi)s %(champ)s entered instead of %(corrige)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format
+msgid "écart de {ecart} {sigma} sur « {objet} »"
+msgstr "gap of {ecart} {sigma} on “{objet}”"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "bulletins de %(min)s à %(max)s selon l'objet : %(ecart)s d'écart, d'habitude %(habituel)s"
+msgstr "ballots from %(min)s to %(max)s depending on the proposal: %(ecart)s gap, usually %(habituel)s"
+
+#. Translators: entre deux constats du résumé d'une commune ; espace avant en
+#. français seulement.
+#: scrutin/graphiques_anomalies.py
+msgctxt "séparateur"
+msgid " ; "
+msgstr "; "
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format
+msgid "prédit %{x:.1f} %, observé %{y:.1f} %"
+msgstr "predicted %{x:.1f}%, observed %{y:.1f}%"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "prédit, % de oui"
+msgstr "predicted, % yes"
+
+#: scrutin/graphiques_anomalies.py
+msgid "observé"
+msgstr "observed"
+
+#: scrutin/graphiques_anomalies.py
+msgid "blancs et nuls"
+msgstr "blank and invalid"
+
+#: scrutin/graphiques_anomalies.py
+msgid "bulletins"
+msgstr "ballots"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "écart : %(ecart)s"
+msgstr "gap: %(ecart)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(total)s bulletins"
+msgstr "%(total)s ballots"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(blancs)s blanc ou nul"
+msgid_plural "%(blancs)s blancs ou nuls"
+msgstr[0] "%(blancs)s blank or invalid"
+msgstr[1] "%(blancs)s blank or invalid"
+
+#: scrutin/graphiques_anomalies.py
+msgid "écart au modèle (σ)"
+msgstr "gap to the model (σ)"
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format, python-format
+msgid "%{x:.1f} % de oui"
+msgstr "%{x:.1f}% yes"
+
+#: scrutin/graphiques_anomalies.py
+msgid "corrigée"
+msgstr "corrected"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "% de oui"
+msgstr "% yes"
+
+#: pca/donnees.py
+msgid "allemand"
+msgstr "German"
+
+#: pca/donnees.py
+msgid "français"
+msgstr "French"
+
+#: pca/donnees.py
+msgid "italien"
+msgstr "Italian"
+
+#: pca/donnees.py
+msgid "romanche"
+msgstr "Romansh"
+
+#: pca/figures.py
+msgid "Initiative de limitation"
+msgstr "Limitation initiative"
+
+#: pca/figures.py
+msgid "Interdiction du voile intégral"
+msgstr "Face-covering ban"
+
+#: pca/figures.py
+msgid "Avions de combat"
+msgstr "Fighter jets"
+
+#: pca/figures.py
+msgid "AVS 21"
+msgstr "OASI 21"
+
+#: pca/figures.py
+msgid "Mariage pour tous"
+msgstr "Marriage for all"
+
+#: pca/figures.py
+msgid "Loi sur le CO2"
+msgstr "CO2 Act"
+
+#: pca/figures.py
+msgid "Multinationales responsables"
+msgstr "Responsible business"
+
+#: pca/figures.py
+msgid "13e rente AVS"
+msgstr "13th OASI pension"
+
+#: carte/API.py pca/figures.py pca/views.py
+#, python-format
+msgid "Axe %(numero)d"
+msgstr "Axis %(numero)d"
+
+#. Translators: exemple de recherche dans les intitulés, qui doit en trouver
+#. plusieurs.
+#: pca/views.py
+msgctxt "exemple de recherche"
+msgid "AVS"
+msgstr "AVS"
+
+#: carte/API.py
+msgid "pas encore dépouillée"
+msgstr "not yet counted"
+
+#: carte/API.py
+#, python-format
+msgid "Axe %(numero)d : %(valeur)s"
+msgstr "Axis %(numero)d: %(valeur)s"
+
+#: page_statique/views.py
+msgid "Il manque une adresse e-mail valide pour vous répondre."
+msgstr "We need a valid email address to reply to you."
+
+#: page_statique/views.py
+msgid "Votre message est vide."
+msgstr "Your message is empty."
+
+#: page_statique/views.py
+msgid "Le formulaire n'est pas encore relié à notre messagerie. Réessayez dans quelques jours."
+msgstr "The form is not yet connected to our mailbox. Please try again in a few days."
+
+#: page_statique/views.py
+msgid "L'envoi a échoué de notre côté. Réessayez un peu plus tard."
+msgstr "Sending failed on our side. Please try again a little later."
+

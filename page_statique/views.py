@@ -5,6 +5,8 @@ from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.shortcuts import get_object_or_404, render
+from django.utils import translation
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
@@ -14,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 def static_view(requete, url):
-    page = get_object_or_404(PageStatique, url=url)
+    page = get_object_or_404(PageStatique, url=url, langue=translation.get_language())
     return render(requete, "static.html", {"page_content": page})
 
 
@@ -23,7 +25,16 @@ def static_view(requete, url):
 @csrf_exempt
 @require_POST
 def envoyer_contact(requete):
-    """Transmet le message du formulaire Contact par courriel."""
+    """Transmet le message du formulaire Contact par courriel.
+
+    L'adresse est la même dans toutes les langues : celle de la réponse vient
+    du champ caché ``langue`` du formulaire.
+    """
+    langue = requete.POST.get("langue")
+    if langue in {code for code, _nom in settings.LANGUAGES}:
+        translation.activate(langue)
+        requete.LANGUAGE_CODE = langue
+
     def reponse(erreur=None, statut=200):
         return render(requete, "contact_reponse.html", {"erreur": erreur}, status=statut)
 
@@ -37,14 +48,14 @@ def envoyer_contact(requete):
     try:
         validate_email(courriel)
     except ValidationError:
-        return reponse("Il manque une adresse e-mail valide pour vous répondre.", 400)
+        return reponse(_("Il manque une adresse e-mail valide pour vous répondre."), 400)
     if not message:
-        return reponse("Votre message est vide.", 400)
+        return reponse(_("Votre message est vide."), 400)
 
     if not settings.CONTACT_DESTINATAIRE:
         logger.warning("CONTACT_DESTINATAIRE vide : message de %s perdu", courriel)
-        return reponse("Le formulaire n'est pas encore relié à notre messagerie. "
-                       "Réessayez dans quelques jours.", 503)
+        return reponse(_("Le formulaire n'est pas encore relié à notre messagerie. "
+                         "Réessayez dans quelques jours."), 503)
     try:
         EmailMessage(
             subject=f"[Politiques.ch] Message de {nom or courriel}",
@@ -54,5 +65,5 @@ def envoyer_contact(requete):
         ).send()
     except Exception:
         logger.exception("Échec de l'envoi du formulaire de contact")
-        return reponse("L'envoi a échoué de notre côté. Réessayez un peu plus tard.", 502)
+        return reponse(_("L'envoi a échoué de notre côté. Réessayez un peu plus tard."), 502)
     return reponse()

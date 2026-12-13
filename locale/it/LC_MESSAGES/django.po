@@ -1,0 +1,544 @@
+# Politiques.ch, traductions : it.
+# Les msgid sont le français du code ; tenu à jour par `manage.py traduire`.
+msgid ""
+msgstr ""
+"Project-Id-Version: Politiques.ch VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language: it\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/_contexte.html
+#, python-format
+msgid "Votations fédérales <span class=\"quand\">du %(jour)s</span>"
+msgstr "Votazioni federali <span class=\"quand\">del %(jour)s</span>"
+
+#: templates/_lien_axes.html
+msgid "Que mesurent les axes de l'ACP ?"
+msgstr "Che cosa misurano gli assi dell'ACP?"
+
+#: templates/_lien_axes.html
+msgid "(PDF, 31 pages, en français)."
+msgstr "(PDF, 31 pagine, in francese)."
+
+#: templates/_nuage.html
+msgid "Horizontal"
+msgstr "Orizzontale"
+
+#: templates/_nuage.html
+msgid "Vertical"
+msgstr "Verticale"
+
+#: templates/_nuage.html
+msgid "Chercher"
+msgstr "Cerca"
+
+#: templates/_nuage.html
+msgid "Communes nommées"
+msgstr "Comuni etichettati"
+
+#: templates/_nuage.html
+msgid "Objets nommés"
+msgstr "Oggetti etichettati"
+
+#: templates/_nuage.html
+#, python-format
+msgid "<span data-variance=\"x\">%(variance)s</span> de la variance"
+msgstr "<span data-variance=\"x\">%(variance)s</span> della varianza"
+
+#: templates/_nuage.html
+#, python-format
+msgid "<span data-variance=\"y\">%(variance)s</span> de la variance"
+msgstr "<span data-variance=\"y\">%(variance)s</span> della varianza"
+
+#: templates/anomalies.html templates/base.html
+msgid "Résultats atypiques"
+msgstr "Risultati anomali"
+
+#: templates/anomalies.html
+#, python-format
+msgid "%(n)s commune analysée"
+msgid_plural "%(n)s communes analysées"
+msgstr[0] "%(n)s comune analizzato"
+msgstr[1] "%(n)s comuni analizzati"
+
+#: templates/anomalies.html
+msgid "Les communes dont le résultat présente une <abbr title=\"Un résultat que le hasard seul explique mal, au vu des votes passés de la commune.\">anomalie statistique</abbr>"
+msgstr "I comuni il cui risultato presenta un'<abbr title=\"Un risultato che il solo caso spiega male, viste le votazioni passate del comune.\">anomalia statistica</abbr>"
+
+#: templates/anomalies.html
+msgid "<b>Rouge</b> : erreur de saisie probable."
+msgstr "<b>Rosso</b>: probabile errore di inserimento."
+
+#: templates/anomalies.html
+msgid "<b>Orange</b> : résultat inhabituel, erreur possible."
+msgstr "<b>Arancione</b>: risultato insolito, errore possibile."
+
+#: templates/anomalies.html
+msgid "Deux indices sont examinés :"
+msgstr "Si esaminano due indizi:"
+
+#: templates/anomalies.html
+msgid "<b>Le vote</b> : chaque commune a un <abbr title=\"Le résumé de ses votes aux votations passées, en quelques axes (analyse en composantes principales).\">profil de vote</abbr> stable, qui permet de prédire son résultat à quelques points près."
+msgstr "<b>Il voto</b>: ogni comune ha un <abbr title=\"Il riassunto dei suoi voti nelle votazioni passate, in pochi assi (analisi delle componenti principali).\">profilo di voto</abbr> stabile, che permette di prevederne il risultato a pochi punti di distanza."
+
+#: templates/anomalies.html
+msgid "<b>Les bulletins</b> : on ne vote qu'une fois, leur nombre doit donc être presque le même pour tous les objets."
+msgstr "<b>Le schede</b>: si vota una sola volta, il loro numero deve quindi essere quasi lo stesso per tutti gli oggetti."
+
+#: templates/anomalies.html
+msgid "Une commune passe au rouge quand l'écart est énorme, quand les deux indices concordent, ou quand une faute simple — oui et non inversés, objets intervertis, un chiffre mal tapé — suffit à expliquer l'écart."
+msgstr "Un comune diventa rosso quando lo scarto è enorme, quando i due indizi concordano, o quando un errore semplice — sì e no invertiti, oggetti scambiati, una cifra digitata male — basta a spiegare lo scarto."
+
+#: templates/anomalies.html
+msgid "<b>Ce sont des anomalies statistiques, pas des erreurs avérées</b> : une commune peut avoir réellement voté de façon inattendue."
+msgstr "<b>Sono anomalie statistiche, non errori accertati</b>: un comune può aver davvero votato in modo inatteso."
+
+#: templates/anomalies.html
+#, python-format
+msgid "L'analyse commence à %(seuil)s communes dépouillées ; %(depouillees)s pour l'instant."
+msgstr "L'analisi inizia a partire da %(seuil)s comuni scrutinati; per ora sono %(depouillees)s."
+
+#: templates/anomalies.html
+msgid "Mesure de l'écart de vote, tous objets confondus : plus elle est grande, moins le résultat s'explique par le hasard. Après la flèche, sa valeur une fois la faute corrigée."
+msgstr "Misura dello scarto di voto su tutti gli oggetti: più è grande, meno il risultato si spiega con il caso. Dopo la freccia, il suo valore una volta corretto l'errore."
+
+#: templates/anomalies.html
+#, python-format
+msgid "depuis %(heure)s"
+msgstr "dalle %(heure)s"
+
+#: templates/anomalies.html
+msgid "Observé contre prédit, toutes les communes"
+msgstr "Osservato rispetto al previsto, tutti i comuni"
+
+#: templates/anomalies.html
+msgid " ; le cercle : la commune corrigée"
+msgstr "; il cerchio: il comune corretto"
+
+#: templates/anomalies.html
+msgid "Bulletins par objet : oui, non, blancs ; en pointillé, le total de chaque objet"
+msgstr "Schede per oggetto: sì, no, bianche; tratteggiato, il totale di ogni oggetto"
+
+#: templates/anomalies.html
+msgid "Le vote des communes semblables : proches sur la carte et par leur profil"
+msgstr "Il voto dei comuni simili: vicini sulla carta e per profilo"
+
+#: templates/anomalies.html
+msgid "Ses écarts aux votations passées ; en rouge, aujourd'hui"
+msgstr "I suoi scarti nelle votazioni passate; in rosso, oggi"
+
+#: templates/anomalies.html
+msgid "Aucune commune signalée."
+msgstr "Nessun comune segnalato."
+
+#: templates/base.html
+msgid "Politiques.ch — Projections de votations"
+msgstr "Politiques.ch — Proiezioni delle votazioni"
+
+#: templates/base.html
+msgid "Projections de votations & autres analyses de politique helvétique"
+msgstr "Proiezioni delle votazioni & altre analisi di politica svizzera"
+
+#: templates/base.html
+msgid "Politiques.ch, accueil"
+msgstr "Politiques.ch, pagina iniziale"
+
+#: templates/base.html
+msgid "Langue"
+msgstr "Lingua"
+
+#: templates/base.html
+msgid "Pages du site"
+msgstr "Pagine del sito"
+
+#: templates/base.html
+msgid "Accueil"
+msgstr "Pagina iniziale"
+
+#: templates/base.html
+msgid "Communes"
+msgstr "Comuni"
+
+#: templates/base.html
+msgid "Objets de votation"
+msgstr "Oggetti in votazione"
+
+#: templates/contact_reponse.html
+msgid "Message non envoyé"
+msgstr "Messaggio non inviato"
+
+#: templates/contact_reponse.html
+#, python-format
+msgid "<a href=\"%(formulaire)s\" onclick=\"history.back(); return false;\">Revenir au formulaire</a> — votre message y est encore."
+msgstr "<a href=\"%(formulaire)s\" onclick=\"history.back(); return false;\">Torna al modulo</a> — il messaggio è ancora lì."
+
+#: templates/contact_reponse.html
+msgid "Merci !"
+msgstr "Grazie!"
+
+#: templates/contact_reponse.html
+msgid "Votre message est bien parti. Nous vous répondrons à l'adresse indiquée, dès que possible."
+msgstr "Il messaggio è partito. Vi risponderemo all'indirizzo indicato appena possibile."
+
+#: templates/contact_reponse.html
+msgid "Retour à l'accueil"
+msgstr "Torna alla pagina iniziale"
+
+#: templates/home.html
+msgid "Avancement du dépouillement"
+msgstr "Avanzamento dello spoglio"
+
+#: templates/home.html
+msgid "Avance du dépouillement"
+msgstr "Avanzamento dello spoglio"
+
+#: templates/home.html
+msgid "Dépouillement terminé"
+msgstr "Spoglio concluso"
+
+#: templates/home.html
+msgid "Dépouillement en cours"
+msgstr "Spoglio in corso"
+
+#: templates/home.html
+msgid "Dépouillement pas commencé"
+msgstr "Spoglio non ancora iniziato"
+
+#: templates/home.html
+msgid "Projection dès les premiers résultats"
+msgstr "Proiezione dai primi risultati"
+
+#: templates/home.html
+msgid "extrapolé"
+msgstr "proiezione"
+
+#: templates/home.html
+msgid "fourchette"
+msgstr "forchetta"
+
+#: templates/home.html
+msgid "dépouillé"
+msgstr "scrutinato"
+
+#: templates/nuage_communes.html
+msgid "Les communes dans le plan des axes"
+msgstr "I comuni nel piano degli assi"
+
+#: templates/nuage_communes.html
+#, python-format
+msgid "Axes tirés de %(n)s objets fédéraux, votés du %(debut)s au %(fin)s"
+msgstr "Assi ricavati da %(n)s oggetti federali, votati dal %(debut)s al %(fin)s"
+
+#: templates/nuage_communes.html
+msgid "Chaque point est une commune, placée selon deux des six axes qui résument l'historique de ses votations (analyse en composantes principales) : deux communes proches votent de la même façon. Les cartes montrent ces deux axes sur le terrain, du rouge (côté négatif) au bleu (côté positif) ; le pourcentage est la part des différences entre communes que l'axe résume à lui seul."
+msgstr "Ogni punto è un comune, collocato secondo due dei sei assi che riassumono lo storico delle sue votazioni (analisi delle componenti principali): due comuni vicini votano allo stesso modo. Le carte mostrano questi due assi sul territorio, dal rosso (lato negativo) al blu (lato positivo); la percentuale è la parte delle differenze tra i comuni che l'asse riassume da solo."
+
+#: templates/nuage_communes.html
+msgid "Survolez un point ou une commune pour la retrouver de l'autre côté ; cliquez pour en nommer ou en retirer. Ce que mesure chaque axe :"
+msgstr "Passate su un punto o su un comune per ritrovarlo dall'altra parte; cliccate per etichettarlo o rimuoverlo. Che cosa misura ogni asse:"
+
+#: templates/nuage_objets.html
+msgid "Les objets de votation sur les axes"
+msgstr "Gli oggetti in votazione sugli assi"
+
+#: templates/nuage_objets.html
+#, python-format
+msgid "%(n)s objets fédéraux, votés du %(debut)s au %(fin)s"
+msgstr "%(n)s oggetti federali, votati dal %(debut)s al %(fin)s"
+
+#: templates/nuage_objets.html
+msgid "Chaque point est un objet déjà voté, placé selon sa corrélation avec deux des six axes : près du bord du cercle, il est bien résumé par ces deux axes ; près du centre, il n'a rien à voir avec eux. Un objet à droite a fait ses meilleurs scores dans les communes en bleu de la carte du haut : lisez ensemble les objets d'un même bord pour comprendre ce que l'axe sépare."
+msgstr "Ogni punto è un oggetto già votato, collocato secondo la sua correlazione con due dei sei assi: vicino al bordo del cerchio è ben riassunto da questi due assi; vicino al centro non ha nulla a che vedere con loro. Un oggetto a destra ha ottenuto i suoi migliori risultati nei comuni in blu della carta in alto: leggete insieme gli oggetti di uno stesso lato per capire che cosa separa l'asse."
+
+#: templates/nuage_objets.html
+msgid "Cliquez près d'un point pour nommer ou retirer un objet. Ce que mesure chaque axe :"
+msgstr "Cliccate vicino a un punto per etichettare o rimuovere un oggetto. Che cosa misura ogni asse:"
+
+#: election/langues.py
+msgid "Ctrl + molette pour zoomer sur la carte"
+msgstr "Ctrl + rotellina per ingrandire la carta"
+
+#: election/langues.py
+msgid "⌘ + molette pour zoomer sur la carte"
+msgstr "⌘ + rotellina per ingrandire la carta"
+
+#: election/langues.py
+msgid "Deux doigts pour déplacer la carte"
+msgstr "Due dita per spostare la carta"
+
+#: election/langues.py
+msgid "commune"
+msgstr "comune"
+
+#: election/langues.py
+msgid "communes"
+msgstr "comuni"
+
+#: election/langues.py
+msgid "objet"
+msgstr "oggetto"
+
+#: election/langues.py
+msgid "objets"
+msgstr "oggetti"
+
+#: election/langues.py
+msgid "Entrée pour les nommer"
+msgstr "Invio per etichettarli"
+
+#: election/langues.py
+msgid "trop pour les nommer"
+msgstr "troppi per etichettarli"
+
+#: election/langues.py
+msgid "Retirer"
+msgstr "Rimuovi"
+
+#: election/langues.py
+#, python-format
+msgid "Retirer %(nom)s"
+msgstr "Rimuovi %(nom)s"
+
+#: election/langues.py
+msgid "Nommer"
+msgstr "Etichetta"
+
+#: election/langues.py
+msgid "Nommer ou retirer"
+msgstr "Etichetta o rimuovi"
+
+#: election/langues.py
+msgid "Choix par défaut"
+msgstr "Scelta predefinita"
+
+#: election/langues.py
+msgid "Tout retirer"
+msgstr "Rimuovi tutto"
+
+#: election/langues.py
+msgid "Zoomer ici"
+msgstr "Ingrandisci qui"
+
+#: election/langues.py
+msgid "Vue d'ensemble"
+msgstr "Vista d'insieme"
+
+#: scrutin/graphiques.py
+#, python-format
+msgid "Extrapolé %(extrapole)s, fourchette %(bornes)s ; dépouillé %(connu)s"
+msgstr "Proiezione %(extrapole)s, forchetta %(bornes)s; scrutinato %(connu)s"
+
+#: scrutin/graphiques_anomalies.py
+msgid "Écart-type : l'écart ordinaire entre le résultat d'une commune et sa prédiction. Au-delà de 3 σ, le hasard n'explique presque plus l'écart."
+msgstr "Deviazione standard: lo scarto abituale tra il risultato di un comune e la sua previsione. Oltre 3 σ, il caso non spiega quasi più lo scarto."
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "rouge"
+msgstr "rosso"
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "orange"
+msgstr "arancione"
+
+#: scrutin/graphiques_anomalies.py
+msgctxt "niveau"
+msgid "vert"
+msgstr "verde"
+
+#: scrutin/graphiques_anomalies.py
+msgid "oui"
+msgstr "sì"
+
+#: scrutin/graphiques_anomalies.py
+msgid "non"
+msgstr "no"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "« %(nom)s »"
+msgstr "«%(nom)s»"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "oui et non inversés sur %(objet)s"
+msgstr "sì e no invertiti su %(objet)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "résultats de %(objet1)s et %(objet2)s intervertis"
+msgstr "risultati di %(objet1)s e %(objet2)s scambiati"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(objet)s : %(saisi)s %(champ)s saisis pour %(corrige)s"
+msgstr "%(objet)s: %(saisi)s %(champ)s inseriti invece di %(corrige)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format
+msgid "écart de {ecart} {sigma} sur « {objet} »"
+msgstr "scarto di {ecart} {sigma} su «{objet}»"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "bulletins de %(min)s à %(max)s selon l'objet : %(ecart)s d'écart, d'habitude %(habituel)s"
+msgstr "schede da %(min)s a %(max)s secondo l'oggetto: %(ecart)s di scarto, di solito %(habituel)s"
+
+#. Translators: entre deux constats du résumé d'une commune ; espace avant en
+#. français seulement.
+#: scrutin/graphiques_anomalies.py
+msgctxt "séparateur"
+msgid " ; "
+msgstr "; "
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format
+msgid "prédit %{x:.1f} %, observé %{y:.1f} %"
+msgstr "previsto %{x:.1f} %, osservato %{y:.1f} %"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "prédit, % de oui"
+msgstr "previsto, % di sì"
+
+#: scrutin/graphiques_anomalies.py
+msgid "observé"
+msgstr "osservato"
+
+#: scrutin/graphiques_anomalies.py
+msgid "blancs et nuls"
+msgstr "bianche e nulle"
+
+#: scrutin/graphiques_anomalies.py
+msgid "bulletins"
+msgstr "schede"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "écart : %(ecart)s"
+msgstr "scarto: %(ecart)s"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(total)s bulletins"
+msgstr "%(total)s schede"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "%(blancs)s blanc ou nul"
+msgid_plural "%(blancs)s blancs ou nuls"
+msgstr[0] "%(blancs)s bianca o nulla"
+msgstr[1] "%(blancs)s bianche o nulle"
+
+#: scrutin/graphiques_anomalies.py
+msgid "écart au modèle (σ)"
+msgstr "scarto dal modello (σ)"
+
+#: scrutin/graphiques_anomalies.py
+#, python-brace-format, python-format
+msgid "%{x:.1f} % de oui"
+msgstr "%{x:.1f} % di sì"
+
+#: scrutin/graphiques_anomalies.py
+msgid "corrigée"
+msgstr "corretto"
+
+#: scrutin/graphiques_anomalies.py
+#, python-format
+msgid "% de oui"
+msgstr "% di sì"
+
+#: pca/donnees.py
+msgid "allemand"
+msgstr "tedesco"
+
+#: pca/donnees.py
+msgid "français"
+msgstr "francese"
+
+#: pca/donnees.py
+msgid "italien"
+msgstr "italiano"
+
+#: pca/donnees.py
+msgid "romanche"
+msgstr "romancio"
+
+#: pca/figures.py
+msgid "Initiative de limitation"
+msgstr "Iniziativa per la limitazione"
+
+#: pca/figures.py
+msgid "Interdiction du voile intégral"
+msgstr "Divieto di dissimulare il viso"
+
+#: pca/figures.py
+msgid "Avions de combat"
+msgstr "Aerei da combattimento"
+
+#: pca/figures.py
+msgid "AVS 21"
+msgstr "AVS 21"
+
+#: pca/figures.py
+msgid "Mariage pour tous"
+msgstr "Matrimonio per tutti"
+
+#: pca/figures.py
+msgid "Loi sur le CO2"
+msgstr "Legge sul CO2"
+
+#: pca/figures.py
+msgid "Multinationales responsables"
+msgstr "Multinazionali responsabili"
+
+#: pca/figures.py
+msgid "13e rente AVS"
+msgstr "13a mensilità AVS"
+
+#: carte/API.py pca/figures.py pca/views.py
+#, python-format
+msgid "Axe %(numero)d"
+msgstr "Asse %(numero)d"
+
+#. Translators: exemple de recherche dans les intitulés, qui doit en trouver
+#. plusieurs.
+#: pca/views.py
+msgctxt "exemple de recherche"
+msgid "AVS"
+msgstr "AVS"
+
+#: carte/API.py
+msgid "pas encore dépouillée"
+msgstr "non ancora scrutinato"
+
+#: carte/API.py
+#, python-format
+msgid "Axe %(numero)d : %(valeur)s"
+msgstr "Asse %(numero)d: %(valeur)s"
+
+#: page_statique/views.py
+msgid "Il manque une adresse e-mail valide pour vous répondre."
+msgstr "Manca un indirizzo e-mail valido per rispondervi."
+
+#: page_statique/views.py
+msgid "Votre message est vide."
+msgstr "Il messaggio è vuoto."
+
+#: page_statique/views.py
+msgid "Le formulaire n'est pas encore relié à notre messagerie. Réessayez dans quelques jours."
+msgstr "Il modulo non è ancora collegato alla nostra casella di posta. Riprovate tra qualche giorno."
+
+#: page_statique/views.py
+msgid "L'envoi a échoué de notre côté. Réessayez un peu plus tard."
+msgstr "L'invio non è riuscito per un problema nostro. Riprovate un po' più tardi."
+

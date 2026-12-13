@@ -1,0 +1,2 @@
+{% load static i18n %}{% get_current_language as langue %}<a href="{% static 'pca/axes_acp.pdf' %}"{% if langue != "fr" %} hreflang="fr"{% endif %}>{% translate "Que mesurent les axes de l'ACP ?" %}</a>
+{% if langue == "fr" %}(PDF, 31 pages).{% else %}{% translate "(PDF, 31 pages, en français)." %}{% endif %}

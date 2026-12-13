@@ -3,6 +3,8 @@
 import re
 
 import plotly.graph_objects as go
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from scrutin import charte
 
@@ -25,15 +27,15 @@ COMMUNES_PAR_DEFAUT = [
 ]
 # Par numéro fédéral, avec le nom d'usage : l'intitulé officiel ne dit souvent rien.
 OBJETS_PAR_DEFAUT = {
-    6310: "Initiative de limitation",
-    6380: "Interdiction du voile intégral",
+    6310: gettext_lazy("Initiative de limitation"),
+    6380: gettext_lazy("Interdiction du voile intégral"),
     6170: "No Billag",
-    6350: "Avions de combat",
-    6600: "AVS 21",
-    6470: "Mariage pour tous",
-    6440: "Loi sur le CO2",
-    6360: "Multinationales responsables",
-    6650: "13e rente AVS",
+    6350: gettext_lazy("Avions de combat"),
+    6600: gettext_lazy("AVS 21"),
+    6470: gettext_lazy("Mariage pour tous"),
+    6440: gettext_lazy("Loi sur le CO2"),
+    6360: gettext_lazy("Multinationales responsables"),
+    6650: gettext_lazy("13e rente AVS"),
 }
 
 
@@ -96,7 +98,8 @@ def figure_nuage(donnees, objets=False):
         _trace_etiquettes(charte.ROUGE, 9),     # résultats de la recherche
         _trace_anneau(),
     ])
-    charte.habiller_nuage(figure, "Axe 1", "Axe 2")
+    charte.habiller_nuage(figure, _("Axe %(numero)d") % {"numero": 1},
+                          _("Axe %(numero)d") % {"numero": 2})
     etiquettes = donnees["noms"]
     if objets:
         figure.update_layout(
@@ -105,7 +108,7 @@ def figure_nuage(donnees, objets=False):
             shapes=[{"type": "circle", "x0": -1, "y0": -1, "x1": 1, "y1": 1,
                      "line": {"color": charte.GRILLE, "width": 1}}],
         )
-        etiquettes = [OBJETS_PAR_DEFAUT.get(cle) or _etiquette(nom)
+        etiquettes = [str(OBJETS_PAR_DEFAUT.get(cle) or _etiquette(nom))
                       for cle, nom in zip(donnees["cles"], donnees["noms"])]
     figure.update_layout(meta={"nuage": {
         "noms": donnees["noms"],

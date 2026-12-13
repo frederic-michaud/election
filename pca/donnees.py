@@ -1,11 +1,20 @@
 """Contrat de vue des pages ACP : coordonnées et corrélations, sans aucun Plotly."""
 
 import numpy as np
+from django.utils.translation import gettext_lazy as _
 
 from pca.models import PCAResult
 from scrutin.models import Commune, ResultatCommunalHistorique, SujetVote
 
 NB_COMPOSANTES = 6
+
+# Les valeurs de ``Commune.langue``, dans la langue de la page.
+LANGUES_COMMUNE = {
+    "allemand": _("allemand"),
+    "français": _("français"),
+    "italien": _("italien"),
+    "romanche": _("romanche"),
+}
 
 
 def profils_par_commune():
@@ -22,7 +31,7 @@ def nuage_communes():
     noms, cles, survol, coordonnees = [], [], [], []
     for profil in profils:
         commune = profil.commune
-        langue = f" · {commune.langue}" if commune.langue else ""
+        langue = f" · {LANGUES_COMMUNE.get(commune.langue, commune.langue)}" if commune.langue else ""
         noms.append(commune.nom)
         cles.append(commune.numero_ofs)
         survol.append(f"{commune.nom} · {commune.canton.abreviation}{langue}")
@@ -40,9 +49,9 @@ def nuage_objets():
     sujets, oui, scores, poids = _historique()
     correlations = _correlations(oui, scores, poids)
     return {
-        "noms": [sujet.nom for sujet in sujets],
+        "noms": [sujet.nom_traduit() for sujet in sujets],
         "cles": [sujet.sujet_id for sujet in sujets],
-        "survol": [f"{sujet.nom} · {sujet.date.year}" for sujet in sujets],
+        "survol": [f"{sujet.nom_traduit()} · {sujet.date.year}" for sujet in sujets],
         "axes": [list(colonne) for colonne in correlations.T],
         "variance": _variance_expliquee(oui, correlations, poids),
         "periode": _periode(sujets),

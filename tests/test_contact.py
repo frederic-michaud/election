@@ -25,9 +25,11 @@ def client_strict():
 def test_peupler_pages_aligne_la_base_sur_le_depot():
     PageStatique.objects.create(titre="Méthodes", contenu="<p>ancienne</p>", url="methode")
     assert peupler_pages() == ["methode"]
-    assert sorted(PageStatique.objects.values_list("url", flat=True)) == sorted(u for u, _, _ in PAGES)
+    # Chaque page dans les quatre langues.
+    attendu = sorted((u, langue) for u, _, _ in PAGES for langue in ("de", "en", "fr", "it"))
+    assert sorted(PageStatique.objects.values_list("url", "langue")) == attendu
     peupler_pages()  # idempotent
-    assert PageStatique.objects.count() == len(PAGES)
+    assert PageStatique.objects.count() == len(attendu)
 
 
 def test_la_page_contact_reste_cachable(client):
@@ -84,3 +86,20 @@ def test_sans_destinataire_le_formulaire_le_dit(client_strict, settings):
 
 def test_la_route_n_accepte_que_post(client):
     assert client.get("/contact/envoyer").status_code == 405
+
+
+@pytest.mark.parametrize("langue, mot", [("de", "Danke"), ("it", "Grazie"), ("en", "Thank you")])
+def test_la_reponse_suit_la_langue_du_formulaire(client_strict, settings, langue, mot):
+    settings.CONTACT_DESTINATAIRE = "nous@example.org"
+    reponse = client_strict.post("/contact/envoyer", {**VALIDE, "langue": langue})
+    assert mot in reponse.content.decode()
+    # Le courriel, lui, nous est destiné : en français.
+    assert mail.outbox[0].subject == "[Politiques.ch] Message de Anne Exemple"
+
+
+def test_chaque_formulaire_annonce_sa_langue(client):
+    peupler_pages()
+    for prefixe, langue in [("", "fr"), ("/de", "de"), ("/it", "it"), ("/en", "en")]:
+        html = client.get(f"{prefixe}/contact").content.decode()
+        assert 'action="/contact/envoyer"' in html
+        assert f'<input type="hidden" name="langue" value="{langue}">' in html
