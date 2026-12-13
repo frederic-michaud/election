@@ -18,6 +18,12 @@ OBJETS = {
     "6180": (datetime.date(2018, 6, 10), "Initiative « Monnaie pleine »"),
     "1930": (datetime.date(1960, 5, 29), "Arrêté sur le contrôle des prix"),
 }
+# Le cube en allemand : le même, aux intitulés près.
+OBJETS_DE = {
+    "6870": (datetime.date(2026, 6, 14), "Änderung des Zivildienstgesetzes"),
+    "6180": (datetime.date(2018, 6, 10), "Vollgeld-Initiative"),
+    "1930": (datetime.date(1960, 5, 29), "Bundesbeschluss über die Preiskontrolle"),
+}
 NOMS = {5586: "Lausanne", 5589: "Pully", 9220: "VD-CH de l'étranger"}
 
 
@@ -32,7 +38,8 @@ def cube(monkeypatch):
     class Cube:
         lignes = []
         appels = []
-    monkeypatch.setattr(ih, "lire_metadonnees", lambda: (OBJETS, NOMS))
+    monkeypatch.setattr(ih, "lire_metadonnees",
+                        lambda langue="fr": (OBJETS if langue == "fr" else OBJETS_DE, NOMS))
 
     def lire_resultats(codes):
         Cube.appels.append(list(codes))
@@ -126,3 +133,23 @@ def test_resserrer_la_fenetre_purge_l_historique_plus_ancien(cube, lausanne):
 
     assert list(ResultatCommunalHistorique.objects.values_list("sujet_vote__sujet_id", flat=True)) == [6870]
     assert list(SujetVote.objects.values_list("sujet_id", flat=True)) == [6870]
+
+
+def test_les_intitules_allemands_completent_ceux_du_jour_j(cube, lausanne):
+    """L'allemand vient du cube ; l'italien et l'anglais, du JSON du jour J, restent."""
+    SujetVote.objects.create(sujet_id=6870, nom="Ancien", date=datetime.date(2026, 6, 14),
+                             noms={"it": "Modifica della legge sul servizio civile"})
+    cube.lignes = cellules("5586", "6870", "67952", "35674", "10626", "24000")
+    ih.importer(depuis=datetime.date(2026, 1, 1), rapport=lambda _: None)
+    sujet = SujetVote.objects.get()
+    assert sujet.nom == "Modification de la loi sur le service civil"
+    assert sujet.noms == {"it": "Modifica della legge sul servizio civile",
+                          "de": "Änderung des Zivildienstgesetzes"}
+
+
+def test_titres_ne_fait_que_completer_l_allemand(cube):
+    SujetVote.objects.create(sujet_id=6180, nom="Initiative « Monnaie pleine »",
+                             date=datetime.date(2018, 6, 10))
+    assert ih.traduire_titres() == 1
+    assert SujetVote.objects.get().noms == {"de": "Vollgeld-Initiative"}
+    assert cube.appels == []

@@ -64,10 +64,13 @@ tour() {
   ${MANAGE} detecter_anomalies || echo "détection des anomalies ratée" >&2
   mv "${ETAG}.nouveau" "${ETAG}"
 
+  # L'accueil dans chacune des quatre langues : chacune a son entrée de cache.
   if [ -n "${DOMAINE}" ]; then
-    curl -fsS -o /dev/null --max-time 120 -H "X-Rafraichir: 1" \
-      --resolve "${DOMAINE}:443:127.0.0.1" "https://${DOMAINE}/" \
-      || echo "rafraîchissement de l'accueil raté : le cache se renouvellera seul" >&2
+    for accueil in / /de/ /it/ /en/; do
+      curl -fsS -o /dev/null --max-time 120 -H "X-Rafraichir: 1" \
+        --resolve "${DOMAINE}:443:127.0.0.1" "https://${DOMAINE}${accueil}" \
+        || echo "rafraîchissement de ${accueil} raté : le cache se renouvellera seul" >&2
+    done
   fi
 }
 

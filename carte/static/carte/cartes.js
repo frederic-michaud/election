@@ -9,10 +9,12 @@
   "use strict";
 
   var TUILE = 512;
+  // Les textes dans la langue de la page : `#textes`, posé par base.html.
+  var T = JSON.parse(document.getElementById("textes").textContent);
   var TEXTES = {
-    "CooperativeGesturesHandler.WindowsHelpText": "Ctrl + molette pour zoomer sur la carte",
-    "CooperativeGesturesHandler.MacHelpText": "⌘ + molette pour zoomer sur la carte",
-    "CooperativeGesturesHandler.MobileHelpText": "Deux doigts pour déplacer la carte",
+    "CooperativeGesturesHandler.WindowsHelpText": T.carte_ctrl,
+    "CooperativeGesturesHandler.MacHelpText": T.carte_cmd,
+    "CooperativeGesturesHandler.MobileHelpText": T.carte_doigts,
   };
 
   function mercator(lat) {

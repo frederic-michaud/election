@@ -12,6 +12,13 @@ logger = logging.getLogger(__name__)
 def clean_date(date_str):
     return f'{date_str[0:4]}-{date_str[4:6]}-{date_str[6:8]}'
 
+
+def intitules(sujet_json):
+    """{langue: intitulé} d'un objet du JSON fédéral, pour les langues du site."""
+    return {titre['langKey']: titre['text'] for titre in sujet_json.get('vorlagenTitel', [])
+            if titre.get('langKey') in ('fr', 'de', 'it', 'en')}
+
+
 def communes_depouillees(sujet_json):
     """Communes au dépouillement terminé pour cet objet.
 
@@ -42,6 +49,7 @@ def import_votation(path_votation):
                               date = clean_date(data['abstimmtag']))
         else:
             raise Exception(f'There is more than one subject with id {sujet_vote["vorlagenId"]}')
+        sujet.noms = {**sujet.noms, **intitules(sujet_vote)}
         sujet.save()
         logger.info('%s : %d communes dépouillées', sujet, len(depouillees))
         for data_canton in sujet_vote['kantone']:

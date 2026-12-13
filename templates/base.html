@@ -1,21 +1,26 @@
-{% load static plotly %}<!DOCTYPE html>
-<html lang="fr">
+{% load static plotly i18n %}{% get_current_language as LANGUE %}<!DOCTYPE html>
+<html lang="{{ LANGUE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Politiques.ch — Projections de votations</title>
-  <meta name="description" content="Projections de votations &amp; autres analyses de politique helvétique">
-  <link rel="stylesheet" href="{% static 'scrutin/style.css' %}">
+  <title>{% translate "Politiques.ch — Projections de votations" %}</title>
+  <meta name="description" content="{% translate "Projections de votations & autres analyses de politique helvétique" %}">
+  {% for langue in langues %}<link rel="alternate" hreflang="{{ langue.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ langue.url }}">
+  {% endfor %}<link rel="stylesheet" href="{% static 'scrutin/style.css' %}">
+  {{ textes_js|json_script:"textes" }}
   <script src="{% plotly_cdn %}"></script>
   <script src="{% static 'carte/cartes.js' %}"></script>
 </head>
 <body>
 <header>
-  <a class="marque" href="{% url 'home' %}" aria-label="Politiques.ch, accueil">
+  <a class="marque" href="{% url 'home' %}" aria-label="{% translate "Politiques.ch, accueil" %}">
     {% include "logo.svg" %}
     <span class="mot">Politiques<span>.ch</span></span>
   </a>
   {% block contexte %}{% endblock %}
+  <nav class="langues" aria-label="{% translate "Langue" %}">
+    {% for langue in langues %}<a href="{{ langue.url }}" hreflang="{{ langue.code }}" lang="{{ langue.code }}" title="{{ langue.nom }}"{% if langue.active %} aria-current="true"{% endif %}>{{ langue.code }}</a>{% endfor %}
+  </nav>
 </header>
 
 <main>
@@ -23,15 +28,15 @@
 </main>
 
 <footer>
-  <nav aria-label="Pages du site">
+  <nav aria-label="{% translate "Pages du site" %}">
     {% url 'home' as lien %}
-    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>Accueil</a>
+    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>{% translate "Accueil" %}</a>
     {% url 'nuage_acp' as lien %}
-    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>Communes</a>
+    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>{% translate "Communes" %}</a>
     {% url 'objets_acp' as lien %}
-    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>Objets de votation</a>
+    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>{% translate "Objets de votation" %}</a>
     {% url 'anomalies' as lien %}
-    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>Résultats atypiques</a>
+    <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>{% translate "Résultats atypiques" %}</a>
     {% for page in pages_statiques %}{% url 'page' page.url as lien %}
     <a href="{{ lien }}"{% if request.path == lien %} aria-current="page"{% endif %}>{{ page.titre }}</a>
     {% endfor %}

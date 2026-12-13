@@ -131,6 +131,15 @@ autour de la projection ; elle est à relancer après chaque `populate_pca`.
 Quelques avertissements sur des communes bernoises sans dépouillement propre
 sont normaux : elles votent à l'urne d'une commune voisine.
 
+`importer_historique` lit les intitulés en français et en allemand (le cube
+n'existe pas en italien ni en anglais : ces pages les montrent en français). Sur
+une base chargée avant que le site soit multilingue, une commande complète les
+intitulés allemands sans rien réimporter :
+
+```bash
+docker compose run --rm web python manage.py importer_historique --titres   # 5 s
+```
+
 ## 7. Préparer un scrutin
 
 Le fichier de résultats du dimanche est publié par la Confédération à une
@@ -186,7 +195,9 @@ docker compose run --rm web python manage.py peupler_pages
 ```
 
 À relancer après chaque modification du contenu. La commande est idempotente, et
-retire de la base toute page absente du dépôt.
+retire de la base toute page absente du dépôt. Chaque page existe dans les
+quatre langues du site (`contenus/<langue>/`) : sans ce passage, `/de/contact`
+répondrait 404 et le menu allemand n'aurait pas d'onglet Kontakt.
 
 ## 7 ter. Le formulaire de contact
 

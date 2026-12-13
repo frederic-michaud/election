@@ -1,14 +1,23 @@
 import warnings
 
 from django.db import models
+from django.utils.translation import get_language
 
 
 class SujetVote(models.Model):
     nom = models.CharField(max_length=500)
+    # L'intitulé dans les autres langues, {"de": …, "it": …, "en": …} : le jour
+    # J, le JSON fédéral les donne toutes ; l'historique STAT-TAB n'a que
+    # l'allemand. ``nom`` reste l'intitulé français, celui de repli.
+    noms = models.JSONField(default=dict, blank=True)
     sujet_id = models.IntegerField(default=1)
     date = models.DateField()
     def  __str__(self):
         return self.nom
+
+    def nom_traduit(self, langue=None):
+        """L'intitulé dans la langue active, sinon en français."""
+        return self.noms.get(langue or get_language()) or self.nom
     def get_unique_sujet_vote(nom):
         sujet_votes = SujetVote.objects.filter(nom=nom)
         if len(sujet_votes) == 0:

@@ -1,6 +1,8 @@
 import plotly.graph_objects as go
 from django.templatetags.static import static
+from django.utils.translation import gettext as _
 
+from election.langues import decimale, pour_cent
 from scrutin import charte
 
 CONTOURS = "carte/communes.geojson"
@@ -28,7 +30,8 @@ def _carte(locations, valeurs, survol, echelle=None, attente=()):
         couches.append(_couche(
             list(attente), z=[0] * len(attente), showscale=False,
             colorscale=[[0, charte.ATTENTE], [1, charte.ATTENTE]],
-            hovertemplate="<b>%{properties.vogeName}</b><br>pas encore dépouillée<extra></extra>"))
+            hovertemplate="<b>%{properties.vogeName}</b><br>" + _("pas encore dépouillée")
+                          + "<extra></extra>"))
     couches.append(_couche(
         locations, z=valeurs, text=survol, coloraxis="coloraxis",
         hovertemplate="<b>%{properties.vogeName}</b><br>%{text}<extra></extra>"))
@@ -44,15 +47,16 @@ def figure_carte(communes):
                  if r["oui"] is not None}
     return _carte(list(resultats),
                   list(resultats.values()),
-                  [f"{oui:.1f} %".replace(".", ",") for oui in resultats.values()],
+                  [pour_cent(f"{oui:.1f}") for oui in resultats.values()],
                   attente=[ofs for ofs in communes if ofs not in resultats])
 
 
 def _axe(numero, valeurs):
     return {
-        "nom": f"Axe {numero}",
+        "nom": _("Axe %(numero)d") % {"numero": numero},
         "valeurs": [round(v, 2) for v in valeurs],
-        "survol": [f"Axe {numero} : {v:+.2f}".replace(".", ",") for v in valeurs],
+        "survol": [_("Axe %(numero)d : %(valeur)s") % {"numero": numero, "valeur": decimale(f"{v:+.2f}")}
+                   for v in valeurs],
         "etendue": charte.demi_etendue(valeurs),
     }
 

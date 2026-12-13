@@ -54,7 +54,7 @@ def construire_vue_accueil():
             instants.append(extra.moment_creation)
         vue["sujets"].append({
             "id": sujet.id,
-            "nom": sujet.nom,
+            "nom": sujet.nom_traduit(),
             "oui_connu": extra.pourcentage_oui_connu if extra else None,
             "oui_extrapole": extra.pourcentage_oui_extrapole if extra else None,
             # Demi-largeur de la fourchette autour de oui_extrapole, même unité.
@@ -81,7 +81,7 @@ def construire_vue_anomalies():
         "seuil": SEUIL_COMMUNES,
         "depouillees": depouillees,
         "mise_a_jour": max(a.mise_a_jour for a in anomalies).isoformat() if anomalies else None,
-        "objets": [{"id": s.id, "nom": s.nom}
+        "objets": [{"id": s.id, "nom": s.nom_traduit()}
                    for s in SujetVote.objects.filter(date=jour).order_by('sujet_id')],
         "communes": [{
             "ofs": a.commune.numero_ofs,

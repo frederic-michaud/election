@@ -3,6 +3,7 @@ import logging
 
 from django.core.management.base import BaseCommand
 
+from scrutin.management.commands.update_scrutin_en_cours import intitules
 from scrutin.models import Commune, ResultatCommunalEnCours, SujetVote
 
 logger = logging.getLogger(__name__)
@@ -24,6 +25,7 @@ def import_votation(path_votation):
                               date = clean_date(data['abstimmtag']))
         else:
             raise Exception(f'There is more than one subject with id {sujet_vote["vorlagenId"]}')
+        sujet.noms = {**sujet.noms, **intitules(sujet_vote)}
         sujet.save()
         for data_canton in sujet_vote['kantone']:
             for data_commune in data_canton['gemeinden']:

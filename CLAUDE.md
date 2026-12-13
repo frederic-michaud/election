@@ -62,6 +62,37 @@ mais les cartes **ne distinguent donc pas visuellement réel et estimé**.
 
 ---
 
+## Quatre langues
+
+Le site existe en français, allemand, italien et anglais. **La langue vient de
+l'adresse, et de rien d'autre** (`election/langues.py`) : le français à la
+racine (`/`, `/cartes`), les autres sous leur préfixe (`/de/`, `/it/cartes`,
+`/en/contact`). Ni cookie ni `Accept-Language` : le cache nginx n'a que l'URL
+pour clé, une page qui dépendrait du navigateur serait servie à tous dans la
+langue du premier venu. `/contact/envoyer` reste sans préfixe (limite de débit
+de nginx) ; la langue de la réponse vient d'un champ caché du formulaire.
+
+- **Textes de l'interface** : le français du code est le `msgid`
+  (`{% translate %}`, `gettext`). `manage.py traduire` extrait, fusionne dans
+  `locale/<langue>/LC_MESSAGES/django.po` et compile les `.mo`, versionnés.
+  Après tout texte ajouté : lancer la commande, remplir les `msgstr` vides,
+  relancer. `tests/test_langues.py` échoue tant qu'un texte manque. La commande
+  passe par Babel (dev), pas par GNU gettext : `makemessages` ne sert pas.
+- **Textes des scripts** : `election.langues.textes_js()`, posés en JSON
+  (`#textes`) par `base.html`.
+- **Nombres** : `election.langues.pour_cent` et `decimale` — virgule en
+  français, allemand et italien, point en anglais ; `separators` de Plotly
+  idem (`charte.py`).
+- **Intitulés des objets** : `SujetVote.noms` (`{"de": …, "it": …, "en": …}`),
+  lu par `nom_traduit()` avec repli sur `nom` (français). Le jour J, le JSON
+  fédéral donne toutes les langues ; l'historique STAT-TAB n'a que l'allemand
+  (`importer_historique --titres` pour compléter une base existante).
+- **Pages du menu** : une ligne `PageStatique` par adresse et par langue, HTML
+  dans `page_statique/contenus/<langue>/`.
+- Le PDF des axes de l'ACP n'existe qu'en français ; le lien le dit.
+
+---
+
 ## Applications Django
 
 | App | Rôle |
@@ -69,7 +100,7 @@ mais les cartes **ne distinguent donc pas visuellement réel et estimé**.
 | `scrutin` | Cœur métier : tous les modèles, la logique d'extrapolation, la vue d'accueil, le CSS et le logo. |
 | `pca` | Modèle `PCAResult` (16 coordonnées par commune ; les pages n'en montrent que 6). `donnees.py` (contrat de vue) et `figures.py` : pages `/nuage-acp` (communes) et `/objets-acp` (cercle des corrélations), chacune avec deux cartes des axes choisis. Corrélations et part de variance calculées à la volée. Points nommés d'office dans `figures.py` ; nuage et cartes se répondent au survol et au clic (`nuage.js`). Pages pensées pour l'ordinateur. Le PDF lié, `pca/static/pca/axes_acp.pdf`, est une copie de `doc/axes_acp.pdf` (branche `moteur/analyse-axes-acp`). |
 | `carte` | `carte/API.py` : cartes choroplèthes Plotly sur le fond communal — résultats du jour (`/cartes`) et axes de l'ACP (`figure_carte_acp` : les six axes dans une seule figure, que `carte_acp.js` trace deux fois à côté des nuages). Le fond n'est **pas** incrusté dans les figures : c'est un fichier statique (`carte/static/carte/communes.geojson`, 5,8 Mo), que plotly.js télécharge une fois pour toutes les cartes de la page. `manage.py generer_contours` le fabrique. Les communes sans résultat sont peintes en gris sous la choroplèthe (`charte.ATTENTE`) : sans cette couche, l'accueil ne montrerait que les lacs avant le premier dépouillement. |
-| `page_statique` | Pages du menu (aujourd'hui : Contact), écrites dans `page_statique/contenus/` et recopiées en base par `manage.py peupler_pages`, servies par la route attrape-tout `path("<slug:url>", …)` (404 si absente). **Ce sont aussi les onglets du menu** : le context processor `page_statique.context_processors.menu` les expose à tous les gabarits, et `base.html` boucle dessus. Ajouter une page en base ajoute donc un onglet, sans toucher au HTML. |
+| `page_statique` | Pages du menu (aujourd'hui : Contact), écrites dans `page_statique/contenus/<langue>/` et recopiées en base par `manage.py peupler_pages`, servies par la route attrape-tout `path("<slug:url>", …)` (404 si absente). **Ce sont aussi les onglets du menu** : le context processor `page_statique.context_processors.menu` les expose à tous les gabarits, et `base.html` boucle dessus. Ajouter une page en base ajoute donc un onglet, sans toucher au HTML. |
 
 ### Modèles (`scrutin/models.py`)
 `Canton` → `District` → `Commune` ; `SujetVote` (un objet de votation) ;

@@ -5,19 +5,34 @@ from datetime import date, datetime
 import plotly.graph_objects as go
 from django.utils.html import conditional_escape, format_html
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext, pgettext
 
+from election.langues import decimale
 from pca.figures import _etiquette as etiquette
 from scrutin import charte
 from scrutin.graphiques import en_json, pourcentage
 
-# Infobulle du σ dans le résumé d'une commune.
-SIGMA = format_html('<abbr title="{}">σ</abbr>',
-                    "Écart-type : l'écart ordinaire entre le résultat d'une commune et sa "
-                    "prédiction. Au-delà de 3 σ, le hasard n'explique presque plus l'écart.")
+
+def _sigma():
+    """Le σ du résumé d'une commune, avec son infobulle."""
+    return format_html('<abbr title="{}">σ</abbr>',
+                       _("Écart-type : l'écart ordinaire entre le résultat d'une commune et sa "
+                         "prédiction. Au-delà de 3 σ, le hasard n'explique presque plus l'écart."))
+
+
+def _niveau(niveau):
+    """Le nom du niveau, lu par les lecteurs d'écran sur la pastille."""
+    return {"rouge": pgettext("niveau", "rouge"), "orange": pgettext("niveau", "orange"),
+            "vert": pgettext("niveau", "vert")}.get(niveau, niveau)
+
+
+def _champ(champ):
+    return {"oui": _("oui"), "non": _("non")}.get(champ, champ)
 
 
 def _nombre(valeur, chiffres=1):
-    return f"{valeur:.{chiffres}f}".replace(".", ",").replace("-", "−")
+    return decimale(f"{valeur:.{chiffres}f}").replace("-", "−")
 
 
 def _part(objet):
@@ -43,25 +58,31 @@ def corriger(objets, correction):
 
 
 def correction_en_clair(correction, noms):
-    objets = [f"« {noms[i]} »" for i in correction["objets"]]
+    objets = [_("« %(nom)s »") % {"nom": noms[i]} for i in correction["objets"]]
     if correction["type"] == "inversion":
-        return f"oui et non inversés sur {objets[0]}"
+        return _("oui et non inversés sur %(objet)s") % {"objet": objets[0]}
     if correction["type"] == "echange":
-        return f"résultats de {objets[0]} et {objets[1]} intervertis"
-    return f"{objets[0]} : {correction['saisi']} {correction['champ']} saisis pour {correction['corrige']}"
+        return _("résultats de %(objet1)s et %(objet2)s intervertis") % {
+            "objet1": objets[0], "objet2": objets[1]}
+    return _("%(objet)s : %(saisi)s %(champ)s saisis pour %(corrige)s") % {
+        "objet": objets[0], "saisi": correction["saisi"], "champ": _champ(correction["champ"]),
+        "corrige": correction["corrige"]}
 
 
 def _ecart_de_vote(commune, noms):
     ecarts = [o["z"] for o in commune["objets"]]
     i = max(range(len(ecarts)), key=lambda k: abs(ecarts[k]))
-    return format_html("écart de {} {} sur « {} »", _nombre(ecarts[i]), SIGMA, noms[i])
+    return format_html(_("écart de {ecart} {sigma} sur « {objet} »"),
+                       ecart=_nombre(ecarts[i]), sigma=_sigma(), objet=noms[i])
 
 
 def _ecart_de_bulletins(commune):
     bulletins = [o["bulletins"] for o in commune["objets"]]
     ecart = (max(bulletins) - min(bulletins)) / max(bulletins)
-    return (f"bulletins de {min(bulletins)} à {max(bulletins)} selon l'objet : "
-            f"{pourcentage(ecart)} d'écart, d'habitude {pourcentage(commune['bulletins_habituel'] or 0)}")
+    return _("bulletins de %(min)s à %(max)s selon l'objet : %(ecart)s d'écart, "
+             "d'habitude %(habituel)s") % {
+        "min": min(bulletins), "max": max(bulletins), "ecart": pourcentage(ecart),
+        "habituel": pourcentage(commune["bulletins_habituel"] or 0)}
 
 
 def resume(commune, noms):
@@ -74,7 +95,9 @@ def resume(commune, noms):
         morceaux.append(_ecart_de_vote(commune, noms))
     if "bulletins" in motifs:
         morceaux.append(_ecart_de_bulletins(commune))
-    return mark_safe(" ; ".join(conditional_escape(m) for m in morceaux))
+    # Translators: entre deux constats du résumé d'une commune ; espace avant en français seulement.
+    separateur = pgettext("séparateur", " ; ")
+    return mark_safe(separateur.join(conditional_escape(m) for m in morceaux))
 
 
 def figure_nuage(communes, i):
@@ -87,9 +110,10 @@ def figure_nuage(communes, i):
                    line={"color": charte.GRILLE, "width": 1}),
         go.Scattergl(x=x, y=y, mode="markers", hovertext=[c["nom"] for c in communes],
                      marker={"size": 4, "color": charte.POINT, "opacity": 0.5},
-                     hovertemplate="%{hovertext}<br>prédit %{x:.1f} %, observé %{y:.1f} %<extra></extra>"),
+                     hovertemplate="%{hovertext}<br>" + _("prédit %{x:.1f} %, observé %{y:.1f} %")
+                                   + "<extra></extra>"),
     ])
-    charte.habiller_nuage(figure, "prédit, % de oui", "observé")
+    charte.habiller_nuage(figure, _("prédit, % de oui"), _("observé"))
     # Même échelle sur les deux axes, cadrée sur le nuage : la diagonale reste à 45°.
     bas, haut = max(0, min(x + y) - 4), min(100, max(x + y) + 4)
     figure.update_layout(xaxis={"range": [bas, haut]}, yaxis={"range": [bas, haut]},
@@ -119,21 +143,24 @@ def figure_bulletins(objets, noms):
     # La barre occupe le bas de sa ligne, sous l'étiquette.
     barre = {"y": rangs, "orientation": "h", "width": 0.38, "offset": 0}
     figure = go.Figure([
-        go.Bar(x=[o["oui"] for o in objets], name="oui", marker_color=charte.BLEU, **barre),
-        go.Bar(x=[o["non"] for o in objets], name="non", marker_color=charte.ROUGE, **barre),
-        go.Bar(x=blancs, name="blancs et nuls", marker_color=charte.ENCRE, **barre),
+        go.Bar(x=[o["oui"] for o in objets], name=_("oui"), marker_color=charte.BLEU, **barre),
+        go.Bar(x=[o["non"] for o in objets], name=_("non"), marker_color=charte.ROUGE, **barre),
+        go.Bar(x=blancs, name=_("blancs et nuls"), marker_color=charte.ENCRE, **barre),
     ])
-    charte.habiller_nuage(figure, "bulletins", "")
+    charte.habiller_nuage(figure, _("bulletins"), "")
     for total in totaux:
         figure.add_shape(type="line", x0=total, x1=total, yref="paper", y0=0, y1=1,
                          line={"color": charte.ENCRE, "width": 1, "dash": "dot"})
     if len(objets) > 1:
         figure.add_annotation(x=(min(totaux) + max(totaux)) / 2, yref="paper", y=1, yanchor="bottom",
-                              text=f"écart : {max(totaux) - min(totaux)}", showarrow=False,
+                              text=_("écart : %(ecart)s") % {"ecart": max(totaux) - min(totaux)},
+                              showarrow=False,
                               font={"size": 11, "color": charte.GRIS})
     # Les blancs sont trop minces pour se lire sur la barre : leur nombre est écrit.
-    _lignes(figure, [f"{nom}<br><span style='font-size:11px;color:{charte.GRIS}'>{total} bulletins, "
-                     f"{blanc} {'blanc ou nul' if blanc == 1 else 'blancs ou nuls'}</span>"
+    _lignes(figure, [f"{nom}<br><span style='font-size:11px;color:{charte.GRIS}'>"
+                     + _("%(total)s bulletins") % {"total": total} + ", "
+                     + ngettext("%(blancs)s blanc ou nul", "%(blancs)s blancs ou nuls", blanc)
+                     % {"blancs": blanc} + "</span>"
                      for nom, total, blanc in zip(noms, totaux, blancs)])
     figure.update_layout(barmode="stack", showlegend=False,
                          margin={"l": 8, "r": 16, "t": 22, "b": 40})
@@ -152,7 +179,7 @@ def figure_historique(historique, objets, jour, noms):
                    hovertext=noms, marker={"size": 9, "color": charte.ROUGE},
                    hovertemplate="%{hovertext}<br>%{y:.1f} σ<extra></extra>"),
     ])
-    charte.habiller_nuage(figure, "", "écart au modèle (σ)")
+    charte.habiller_nuage(figure, "", _("écart au modèle (σ)"))
     figure.add_hrect(y0=-3, y1=3, fillcolor=charte.NEUTRE, line_width=0, layer="below")
     figure.update_layout(margin={"l": 52, "r": 8, "t": 8, "b": 30})
     return figure
@@ -170,7 +197,7 @@ def figure_semblables(commune, corriges, par_ofs, noms):
         y=[i + 0.2 + 0.6 * e for i in rangs for e in etalement],
         hovertext=[f"{c['nom']} {c['canton']}" for _ in rangs for c in semblables],
         mode="markers", marker={"size": 7, "color": charte.POINT, "opacity": 0.8},
-        hovertemplate="%{hovertext}<br>%{x:.1f} % de oui<extra></extra>")]
+        hovertemplate="%{hovertext}<br>" + _("%{x:.1f} % de oui") + "<extra></extra>")]
     deplaces = [i for i in rangs
                 if (corriges[i]["oui"], corriges[i]["non"]) != (commune["objets"][i]["oui"], commune["objets"][i]["non"])]
     for i in deplaces:
@@ -180,13 +207,13 @@ def figure_semblables(commune, corriges, par_ofs, noms):
     traces.append(go.Scatter(
         x=[100 * _part(o) for o in commune["objets"]], y=[i + 0.2 for i in rangs], mode="markers",
         marker={"size": 10, "color": charte.ROUGE, "line": {"width": 1.5, "color": charte.SURFACE}},
-        hovertemplate=f"{commune['nom']}<br>%{{x:.1f}} % de oui<extra></extra>"))
+        hovertemplate=f"{commune['nom']}<br>" + _("%{x:.1f} % de oui") + "<extra></extra>"))
     traces.append(go.Scatter(
         x=[100 * _part(corriges[i]) for i in deplaces], y=[i + 0.2 for i in deplaces], mode="markers",
         marker={"size": 11, "symbol": "circle-open", "color": charte.ENCRE, "line": {"width": 2}},
-        hovertemplate="corrigée<br>%{x:.1f} % de oui<extra></extra>"))
+        hovertemplate=_("corrigée") + "<br>" + _("%{x:.1f} % de oui") + "<extra></extra>"))
     figure = go.Figure(traces)
-    charte.habiller_nuage(figure, "% de oui", "")
+    charte.habiller_nuage(figure, _("% de oui"), "")
     _lignes(figure, noms)
     figure.update_layout(xaxis={"zeroline": False}, margin={"l": 8, "r": 12, "t": 8, "b": 40})
     return figure
@@ -201,6 +228,7 @@ def fiche(commune, par_ofs, noms, jour):
         "nom": commune["nom"],
         "canton": commune["canton"],
         "niveau": commune["niveau"],
+        "niveau_nom": _niveau(commune["niveau"]),
         "resume": resume(commune, noms),
         "chi2": _nombre(commune["chi2"]),
         "chi2_corrige": (_nombre(commune["chi2_corrige"]) if "correction" in commune["motifs"]
